@@ -1,0 +1,176 @@
+
+<div class="clearance-page">
+
+  <!-- BREADCRUMB -->
+  <div class="breadcrumb">
+    <a href="#">home</a>
+    <span>/</span>
+    <span>clearance-corner</span>
+  </div>
+
+  <!-- PAGE TITLE -->
+  <div class="page-heading">
+    <h1>Clearance Corner</h1>
+
+    <div class="delivery-section">
+      <label for="deliveryAddress">Delivery Address</label>
+
+      <select
+        id="deliveryAddress"
+        [(ngModel)]="selectedAddress">
+
+        <option value="">Please Select a Delivery Address</option>
+        <option value="Address 1">Address 1</option>
+        <option value="Address 2">Address 2</option>
+
+      </select>
+    </div>
+  </div>
+
+  <!-- MAIN CLEARANCE CONTAINER -->
+  <section class="clearance-container">
+
+    <!-- TOP ACTION BAR -->
+    <div class="action-bar">
+
+      <div class="filter-section">
+
+        <label for="categoryFilter">Filter By Category</label>
+
+        <select
+          id="categoryFilter"
+          [(ngModel)]="selectedCategory">
+
+          <option *ngFor="let category of categories" [value]="category">
+            {{ category }}
+          </option>
+
+        </select>
+
+      </div>
+
+      <div class="action-buttons">
+
+        <button class="clear-button" (click)="clearForm()">
+          Clear Form
+        </button>
+
+        <button class="cart-button" (click)="addToCart()">
+          ADD TO CART
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- PRODUCT LIST -->
+    <div class="product-list">
+
+      <div
+        class="product-row"
+        *ngFor="let product of filteredProducts">
+
+        <!-- Availability -->
+        <div class="availability">
+          <span
+            class="availability-dot"
+            [class.unavailable]="!product.available">
+          </span>
+        </div>
+
+        <!-- Category -->
+        <div class="product-category">
+          {{ product.category }}
+        </div>
+
+        <!-- SKU -->
+        <div class="product-sku">
+          {{ product.sku }}
+        </div>
+
+        <!-- Product Name -->
+        <div class="product-name">
+
+          <span class="product-image-placeholder">▧</span>
+
+          <a href="javascript:void(0)">
+            {{ product.name }}
+          </a>
+
+        </div>
+
+        <!-- Price -->
+        <div class="product-price">
+          {{ product.price | currency:'USD' }}
+        </div>
+
+        <!-- Quantity -->
+        <div class="quantity-column">
+
+          <input
+            type="number"
+            min="0"
+            [(ngModel)]="product.quantity"
+            aria-label="Product quantity">
+
+        </div>
+
+        <!-- Unit -->
+        <div class="unit-column">
+
+          <select [(ngModel)]="product.unit"
+            aria-label="Product unit">
+
+            <option
+              *ngFor="let unit of product.units"
+              [value]="unit">
+              {{ unit }}
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Line Total -->
+        <div class="line-total">
+          {{ getLineTotal(product) | currency:'USD' }}
+        </div>
+
+        <!-- Quantity Total -->
+        <div class="quantity-total">
+          {{ product.quantity }}
+        </div>
+
+      </div>
+
+      <div class="empty-message" *ngIf="filteredProducts.length === 0">
+        No products found in this category.
+      </div>
+
+    </div>
+
+    <!-- BOTTOM ACTION BAR -->
+    <div class="bottom-actions">
+
+      <div class="cart-summary">
+        <span>Total Quantity: {{ totalQuantity }}</span>
+        <span>Total: {{ grandTotal | currency:'USD' }}</span>
+      </div>
+
+      <div class="action-buttons">
+
+        <button class="clear-button" (click)="clearForm()">
+          Clear Form
+        </button>
+
+        <button class="cart-button" (click)="addToCart()">
+          ADD TO CART
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
